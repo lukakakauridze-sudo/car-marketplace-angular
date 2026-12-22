@@ -2,7 +2,7 @@
   {
     "id": 1,
     "make": "BMW",
-    "model": "330i",
+    "model": "M5",
     "year": 2021,
     "price": 24500,
     "mileage": 48000,
@@ -18,7 +18,7 @@
   {
     "id": 2,
     "make": "Mercedes-Benz",
-    "model": "C300",
+    "model": "GTR",
     "year": 2020,
     "price": 26000,
     "mileage": 55000,
@@ -113,8 +113,8 @@
   },
   {
     "id": 8,
-    "make": "Honda",
-    "model": "Civic",
+    "make": "Mercedes-Benz",
+    "model": "GLE",
     "year": 2019,
     "price": 14800,
     "mileage": 64000,
@@ -129,8 +129,8 @@
   },
   {
     "id": 9,
-    "make": "Lexus",
-    "model": "RX 350",
+    "make": "Ferrari",
+    "model": "SF 90",
     "year": 2020,
     "price": 36500,
     "mileage": 52000,
@@ -146,7 +146,7 @@
   {
     "id": 10,
     "make": "BMW",
-    "model": "X5",
+    "model": "M4",
     "year": 2021,
     "price": 51000,
     "mileage": 39000,
@@ -193,8 +193,8 @@
   },
   {
     "id": 13,
-    "make": "Toyota",
-    "model": "RAV4",
+    "make": "Nissan",
+    "model": "GTR",
     "year": 2020,
     "price": 23800,
     "mileage": 58000,
@@ -209,8 +209,8 @@
   },
   {
     "id": 14,
-    "make": "Mercedes-Benz",
-    "model": "E350",
+    "make": "Tesla",
+    "model": "Mokel S",
     "year": 2019,
     "price": 29500,
     "mileage": 69000,
@@ -225,8 +225,8 @@
   },
   {
     "id": 15,
-    "make": "Hyundai",
-    "model": "Ioniq 5",
+    "make": "Toyota",
+    "model": "",
     "year": 2023,
     "price": 34000,
     "mileage": 15000,
