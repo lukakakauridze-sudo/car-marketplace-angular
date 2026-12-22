@@ -1,0 +1,24 @@
+<div class="login-wrap">
+  <div class="login-card">
+    <h1>შესვლა (დემო)</h1>
+    <p class="subtitle">ჩემი განცხადებების სამართავად გაიარე დემო ავტორიზაცია — ნებისმიერი სახელი და მინ. 4-სიმბოლოიანი პაროლი.</p>
+
+    @if (errorMessage) {
+      <div class="alert-error">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">მომხმარებლის სახელი</label>
+        <input id="username" type="text" formControlName="username" placeholder="მაგ. ლუკა" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">პაროლი</label>
+        <input id="password" type="password" formControlName="password" placeholder="••••" />
+      </div>
+
+      <button type="submit" class="btn-primary">შესვლა</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,147 @@
+<section class="page-header">
+  <h1>ჩემი განცხადებები</h1>
+  <p>დაამატე, დაარედაქტირე ან წაშალე შენი ავტომობილები</p>
+</section>
+
+@if (feedbackMessage) {
+  <div class="alert-success">{{ feedbackMessage }}</div>
+}
+
+<div class="form-card">
+  <h2>{{ editingCarId ? 'განცხადების რედაქტირება' : 'ახალი განცხადების დამატება' }}</h2>
+
+  <form [formGroup]="listingForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>მარკა *</label>
+        <input type="text" formControlName="make" placeholder="მაგ. BMW" />
+        @if ((f.make.touched || submitted) && f.make.errors) {
+          <small class="error">მარკა სავალდებულოა (მინ. 2 სიმბოლო).</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>მოდელი *</label>
+        <input type="text" formControlName="model" placeholder="მაგ. X5" />
+        @if ((f.model.touched || submitted) && f.model.errors) {
+          <small class="error">მოდელი სავალდებულოა.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>წელი *</label>
+        <input type="number" formControlName="year" />
+        @if ((f.year.touched || submitted) && f.year.errors) {
+          <small class="error">1980 - 2026 შუალედში.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>ფასი ($) *</label>
+        <input type="number" formControlName="price" />
+        @if ((f.price.touched || submitted) && f.price.errors) {
+          <small class="error">მინიმუმ $500.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>გარბენი (კმ) *</label>
+        <input type="number" formControlName="mileage" />
+      </div>
+
+      <div class="form-group">
+        <label>საწვავი *</label>
+        <select formControlName="fuelType">
+          @for (ft of fuelTypes; track ft) {
+            <option [value]="ft">{{ ft }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>გადაცემათა კოლოფი *</label>
+        <select formControlName="transmission">
+          @for (tr of transmissions; track tr) {
+            <option [value]="tr">{{ tr }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>ძრავი (ლ) *</label>
+        <input type="number" step="0.1" formControlName="engineSize" />
+      </div>
+
+      <div class="form-group">
+        <label>სიმძლავრე (ც.ძ.) *</label>
+        <input type="number" formControlName="horsepower" />
+      </div>
+
+      <div class="form-group">
+        <label>ფერი *</label>
+        <input type="text" formControlName="color" />
+      </div>
+
+      <div class="form-group">
+        <label>ქალაქი *</label>
+        <input type="text" formControlName="location" />
+      </div>
+
+      <div class="form-group">
+        <label>ტელეფონი *</label>
+        <input type="text" formControlName="phone" />
+        @if ((f.phone.touched || submitted) && f.phone.errors) {
+          <small class="error">შეიყვანე სწორი ნომერი.</small>
+        }
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label>სურათის URL *</label>
+      <input type="text" formControlName="imageUrl" />
+    </div>
+
+    <div class="form-group full-width">
+      <label>აღწერა *</label>
+      <textarea rows="3" formControlName="description" placeholder="მდგომარეობა, კომპლექტაცია..."></textarea>
+      @if ((f.description.touched || submitted) && f.description.errors) {
+        <small class="error">აღწერა სავალდებულოა (მინ. 10 სიმბოლო).</small>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">
+        {{ editingCarId ? 'ცვლილებების შენახვა' : 'განცხადების დამატება' }}
+      </button>
+      @if (editingCarId) {
+        <button type="button" class="btn-outline" (click)="resetForm()">გაუქმება</button>
+      }
+    </div>
+  </form>
+</div>
+
+<section class="listings-section">
+  <h2>დამატებული განცხადებები ({{ userListings.length }})</h2>
+
+  @if (userListings.length === 0) {
+    <div class="empty-box">ჯერ არ გაქვს დამატებული საკუთარი განცხადება.</div>
+  } @else {
+    <div class="listings-grid">
+      @for (car of userListings; track car.id) {
+        <article class="listing-item">
+          <img [src]="car.imageUrl" [alt]="car.make + ' ' + car.model" />
+          <div class="item-info">
+            <h3>{{ car.make }} {{ car.model }} ({{ car.year }})</h3>
+            <p class="price">${{ car.price | number }}</p>
+            <p class="meta">{{ car.mileage | mileageFormat }} · {{ car.fuelType }} · {{ car.seller.location }}</p>
+            <div class="item-actions">
+              <a [routerLink]="['/car', car.id]" class="btn-link">ნახვა</a>
+              <button class="btn-edit" (click)="editCar(car)">რედაქტირება</button>
+              <button class="btn-delete" (click)="deleteCar(car.id)">წაშლა</button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

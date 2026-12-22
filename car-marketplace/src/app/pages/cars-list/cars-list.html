@@ -1,0 +1,83 @@
+<section class="page-header">
+  <h1>ავტომობილების კატალოგი</h1>
+  <p>მოძებნე, გაფილტრე და შეადარე სასურველი ავტომობილები</p>
+</section>
+
+<div class="filters-box">
+  <input
+    type="text"
+    placeholder="ძიება (მარკა, მოდელი...)"
+    [(ngModel)]="searchQuery"
+    (ngModelChange)="applyFilters()"
+  />
+
+  <select [(ngModel)]="selectedMake" (ngModelChange)="applyFilters()">
+    <option value="">ყველა მარკა</option>
+    @for (make of makes; track make) {
+      <option [value]="make">{{ make }}</option>
+    }
+  </select>
+
+  <input
+    type="number"
+    placeholder="წლიდან (მაგ. 2020)"
+    [(ngModel)]="minYear"
+    (ngModelChange)="applyFilters()"
+  />
+
+  <input
+    type="number"
+    placeholder="მაქს. ფასი ($)"
+    [(ngModel)]="maxPrice"
+    (ngModelChange)="applyFilters()"
+  />
+
+  <select [(ngModel)]="sortBy" (ngModelChange)="applyFilters()">
+    <option value="default">სორტირება: ნაგულისხმევი</option>
+    <option value="price-asc">ფასი: ზრდადობით</option>
+    <option value="price-desc">ფასი: კლებადობით</option>
+    <option value="year-desc">წელი: უახლესი</option>
+  </select>
+
+  <label class="fav-checkbox">
+    <input
+      type="checkbox"
+      [(ngModel)]="onlyFavorites"
+      (ngModelChange)="applyFilters()"
+    />
+    მხოლოდ ფავორიტები
+  </label>
+
+  <button class="btn-reset" (click)="resetFilters()">გასუფთავება</button>
+</div>
+
+@if (compareWarning) {
+  <div class="alert warning">{{ compareWarning }}</div>
+}
+
+@if (carState.loading$ | async) {
+  <div class="state-box">იტვირთება ავტომობილები...</div>
+} @else if (carState.error$ | async; as error) {
+  <div class="state-box error">
+    <p>{{ error }}</p>
+    <button (click)="carState.reloadCars()">თავიდან ცდა</button>
+  </div>
+} @else if (filteredCars.length === 0) {
+  <div class="state-box">
+    <p>მითითებული ფილტრებით ავტომობილი ვერ მოიძებნა.</p>
+    <button (click)="resetFilters()">ფილტრების გასუფთავება</button>
+  </div>
+} @else {
+  <div class="results-count">ნაპოვნია: {{ filteredCars.length }} ავტომობილი</div>
+  <div class="cars-grid">
+    @for (car of filteredCars; track car.id) {
+      <app-car-card
+        [car]="car"
+        [isFavorite]="carState.isFavorite(car.id)"
+        [isInCompare]="carState.isInCompare(car.id)"
+        (toggleFavorite)="onToggleFavorite($event)"
+        (toggleCompare)="onToggleCompare($event)"
+      ></app-car-card>
+    }
+  </div>
+}

@@ -1,0 +1,84 @@
+<div class="contact-card">
+  <h3>დაუკავშირდი გამყიდველს</h3>
+  <p class="seller-info">
+    <strong>{{ car.seller.name }}</strong>
+    @if (car.seller.isDealer) {
+      <span class="dealer-badge">დილერი</span>
+    }
+    <br />
+    <span>📞 {{ car.seller.phone }}</span> · <span>📍 {{ car.seller.location }}</span>
+  </p>
+
+  @if (successMessage) {
+    <div class="alert-success">{{ successMessage }}</div>
+  }
+
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-group">
+      <label for="fullName">სახელი და გვარი *</label>
+      <input
+        id="fullName"
+        type="text"
+        formControlName="fullName"
+        placeholder="მაგ. ლუკა კაკაურიძე"
+      />
+      @if ((f.fullName.touched || submitted) && f.fullName.errors) {
+        <small class="error">
+          @if (f.fullName.errors['required']) { სახელი და გვარი სავალდებულოა. }
+          @if (f.fullName.errors['minlength']) { მინიმუმ 3 სიმბოლო. }
+        </small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">ელ. ფოსტა *</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="name@example.com"
+      />
+      @if ((f.email.touched || submitted) && f.email.errors) {
+        <small class="error">
+          @if (f.email.errors['required']) { ელ. ფოსტა სავალდებულოა. }
+          @if (f.email.errors['email']) { შეიყვანე სწორი ელ. ფოსტა. }
+        </small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="phone">ტელეფონი *</label>
+      <input
+        id="phone"
+        type="tel"
+        formControlName="phone"
+        placeholder="599 11 22 33"
+      />
+      @if ((f.phone.touched || submitted) && f.phone.errors) {
+        <small class="error">
+          @if (f.phone.errors['required']) { ტელეფონი სავალდებულოა. }
+          @if (f.phone.errors['pattern']) { შეიყვანე სწორი ნომერი (9-15 ციფრი). }
+        </small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="message">შეტყობინება *</label>
+      <textarea
+        id="message"
+        rows="4"
+        formControlName="message"
+        placeholder="გამარჯობა, მაინტერესებს ამ ავტომობილის ნახვა..."
+      ></textarea>
+      @if ((f.message.touched || submitted) && f.message.errors) {
+        <small class="error">
+          @if (f.message.errors['required']) { შეტყობინება სავალდებულოა. }
+          @if (f.message.errors['minlength']) { მინიმუმ 10 სიმბოლო. }
+          @if (f.message.errors['maxlength']) { მაქსიმუმ 500 სიმბოლო. }
+        </small>
+      }
+    </div>
+
+    <button type="submit" class="btn-submit">შეტყობინების გაგზავნა</button>
+  </form>
+</div>

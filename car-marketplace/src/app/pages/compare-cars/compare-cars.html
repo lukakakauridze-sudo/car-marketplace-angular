@@ -1,0 +1,92 @@
+<section class="page-header">
+  <div>
+    <h1>ავტომობილების შედარება</h1>
+    <p>შეადარე მაქსიმუმ {{ carState.MAX_COMPARE }} ავტომობილის მახასიათებლები</p>
+  </div>
+  @if (comparedCars.length > 0) {
+    <button class="btn-clear" (click)="clearAll()">ყველას გასუფთავება</button>
+  }
+</section>
+
+@if (comparedCars.length === 0) {
+  <div class="empty-box">
+    <p>შედარების სია ცარიელია.</p>
+    <a routerLink="/cars" class="btn-primary">აირჩიე ავტომობილები</a>
+  </div>
+} @else {
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>მახასიათებელი</th>
+          @for (car of comparedCars; track car.id) {
+            <th>
+              <img [src]="car.imageUrl" [alt]="car.make + ' ' + car.model" />
+              <div class="car-title">{{ car.make }} {{ car.model }}</div>
+              <div class="head-actions">
+                <a [routerLink]="['/car', car.id]">დეტალები</a>
+                <button (click)="remove(car.id)">წაშლა</button>
+              </div>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ფასი</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td class="highlight">${{ car.price | number }}</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>წელი</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.year }}</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>გარბენი</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.mileage | mileageFormat }}</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>საწვავი</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.fuelType }}</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>კოლოფი</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.transmission }}</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>ძრავი</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.engineSize === 0 ? 'ელექტრო' : car.engineSize + ' ლ' }}</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>სიმძლავრე</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.horsepower }} ც.ძ.</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>ფერი</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.color }}</td>
+          }
+        </tr>
+        <tr>
+          <td><strong>მდებარეობა</strong></td>
+          @for (car of comparedCars; track car.id) {
+            <td>{{ car.seller.location }}</td>
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+}

@@ -1,0 +1,44 @@
+<article class="card">
+  <div class="image-wrap">
+    <img [src]="car.imageUrl" [alt]="car.make + ' ' + car.model" loading="lazy" />
+    @if (car.isUserListing) {
+      <span class="tag-user">ჩემი განცხადება</span>
+    }
+    <button
+      class="fav-btn"
+      [class.active]="isFavorite"
+      (click)="onFavoriteClick()"
+      title="ფავორიტებში დამატება"
+    >
+      {{ isFavorite ? '♥' : '♡' }}
+    </button>
+  </div>
+
+  <div class="card-body">
+    <div class="card-header">
+      <h3>{{ car.make }} {{ car.model }}</h3>
+      <span class="year">{{ car.year }}</span>
+    </div>
+
+    <div class="price">${{ car.price | number }}</div>
+
+    <div class="specs">
+      <span>{{ car.mileage | mileageFormat }}</span>
+      <span>{{ car.fuelType }}</span>
+      <span>{{ car.transmission }}</span>
+    </div>
+
+    <div class="location">{{ car.seller.location }}</div>
+
+    <div class="actions">
+      <a [routerLink]="['/car', car.id]" class="btn-details">დეტალები</a>
+      <button
+        class="btn-compare"
+        [class.active]="isInCompare"
+        (click)="onCompareClick()"
+      >
+        {{ isInCompare ? 'შედარებაშია' : 'შედარება' }}
+      </button>
+    </div>
+  </div>
+</article>

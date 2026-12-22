@@ -1,0 +1,82 @@
+<a routerLink="/cars" class="back-link">← კატალოგში დაბრუნება</a>
+
+@if (carState.loading$ | async) {
+  <div class="state-box">იტვირთება დეტალები...</div>
+} @else if (!car) {
+  <div class="state-box error">
+    <h2>ავტომობილი ვერ მოიძებნა</h2>
+    <p>შესაძლოა განცხადება წაშლილია ან მისამართი არასწორია.</p>
+    <a routerLink="/cars" class="btn-primary">კატალოგში გადასვლა</a>
+  </div>
+} @else {
+  @if (compareWarning) {
+    <div class="alert warning">{{ compareWarning }}</div>
+  }
+
+  <div class="detail-layout">
+    <div class="main-info">
+      <img [src]="car.imageUrl" [alt]="car.make + ' ' + car.model" class="hero-img" />
+
+      <div class="title-row">
+        <div>
+          <h1>{{ car.make }} {{ car.model }} ({{ car.year }})</h1>
+          <span class="location">📍 {{ car.seller.location }}</span>
+        </div>
+        <div class="price">${{ car.price | number }}</div>
+      </div>
+
+      <div class="action-buttons">
+        <button
+          class="btn-outline"
+          [class.active]="carState.isFavorite(car.id)"
+          (click)="onToggleFavorite()"
+        >
+          {{ carState.isFavorite(car.id) ? '♥ ფავორიტებშია' : '♡ ფავორიტებში დამატება' }}
+        </button>
+        <button
+          class="btn-outline"
+          [class.active]="carState.isInCompare(car.id)"
+          (click)="onToggleCompare()"
+        >
+          {{ carState.isInCompare(car.id) ? '✓ შედარებაშია' : '+ შედარებაში დამატება' }}
+        </button>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="label">გარბენი</span>
+          <span class="value">{{ car.mileage | mileageFormat }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">საწვავი</span>
+          <span class="value">{{ car.fuelType }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">გადაცემათა კოლოფი</span>
+          <span class="value">{{ car.transmission }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">ძრავის მოცულობა</span>
+          <span class="value">{{ car.engineSize === 0 ? 'ელექტრო' : car.engineSize + ' ლ' }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">სიმძლავრე</span>
+          <span class="value">{{ car.horsepower }} ც.ძ.</span>
+        </div>
+        <div class="spec-item">
+          <span class="label">ფერი</span>
+          <span class="value">{{ car.color }}</span>
+        </div>
+      </div>
+
+      <div class="description-box">
+        <h3>აღწერა</h3>
+        <p>{{ car.description }}</p>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <app-contact-seller [car]="car"></app-contact-seller>
+    </aside>
+  </div>
+}

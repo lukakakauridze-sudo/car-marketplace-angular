@@ -1,0 +1,25 @@
+<header class="header">
+  <div class="container header-inner">
+    <a routerLink="/cars" class="logo">AutoMarket</a>
+
+    <nav class="nav">
+      <a routerLink="/cars" routerLinkActive="active">კატალოგი</a>
+      <a routerLink="/compare" routerLinkActive="active">
+        შედარება
+        @if ((carState.compare$ | async)?.length; as count) {
+          <span class="badge">{{ count }}</span>
+        }
+      </a>
+      <a routerLink="/my-listings" routerLinkActive="active">ჩემი განცხადებები</a>
+    </nav>
+
+    <div class="auth-area">
+      @if (authService.isLoggedIn$ | async) {
+        <span class="user-name">{{ authService.getCurrentUser() }}</span>
+        <button class="btn-outline" (click)="logout()">გასვლა</button>
+      } @else {
+        <a routerLink="/login" class="btn-primary">შესვლა</a>
+      }
+    </div>
+  </div>
+</header>
